@@ -1,39 +1,42 @@
 export interface EducationData {
-  degree: string,
-  institution: string,
-  location: string,
-  period: string,
-  description: string,
-  achievements: string[]
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  description: string;
+  achievements: string[];
+  gpa: string;
+  thesis: {
+    title: string;
+    description: string;
+    keywords: string[];
+  };
 }
 
 export interface EducationProps {
-  educations: EducationData[]
+  educations: EducationData[];
 }
 
 export const educations: EducationData[] = [
   {
-    degree: 'Bachelor of Informatics Engineering',
-    institution: 'Universitas Budi Luhur',
-    location: 'Jakarta, Indonesia',
-    period: 'September 2022 – January 2026',
+    degree: "Bachelor of Informatics Engineering",
+    institution: "Universitas Budi Luhur",
+    location: "Jakarta, Indonesia",
+    period: "September 2022 – February 2026",
     description:
-      'Focused on Software Engineering, Full-Stack Web Development, and Artificial Intelligence. Completed a final-year thesis on an intelligent university chatbot utilizing Natural Language Processing with Multinomial Naive Bayes and K-Nearest Neighbors algorithms.',
+      "Focused on software engineering, full-stack web development, and artificial intelligence. Graduated with a 3.96/4.00 GPA and completed a final-year thesis on an NLP-powered university service chatbot.",
     achievements: [
-      'GPA: 3.96 / 4.00',
-      'Magna Cum Laude',
-      'National Journal Publication'
-    ]
+      "GPA 3.96 / 4.00",
+      "Programming Expert",
+      "Bachelor of Engineering (S.T.)",
+    ],
+    gpa: "3.96",
+    thesis: {
+      title:
+        "Multinomial Naïve Bayes and KNN for Intent Classification in a Universitas Budi Luhur Service Chatbot",
+      description:
+        "Built a complete NLP pipeline — tokenisation, Sastrawi stemming, and TF-IDF feature extraction — then trained and compared Multinomial Naïve Bayes and K-Nearest Neighbour models across 43 intent categories.",
+      keywords: ["NLP", "TF-IDF", "Naïve Bayes", "KNN", "Chatbot"],
+    },
   },
-  {
-    degree: 'Independent Study – Web Developer & Education Platform',
-    institution: 'Educourse.id (PT Maleo Edukasi Teknologi)',
-    location: 'Jakarta, Indonesia',
-    period: 'September 2024 – December 2024',
-    description:
-      'Completed the Kampus Merdeka Independent Study Program, specializing in full-stack web development for education platforms. Developed frontend applications using JavaScript and Bootstrap and backend services using Django while collaborating in an agile team to build RPLearn, a web-based learning management platform.',
-    achievements: [
-      'Capstone Project: RPLearn'
-    ]
-  }
 ];

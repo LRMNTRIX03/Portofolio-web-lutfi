@@ -1,38 +1,60 @@
 import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 
-export interface HeroData {
-  deskripsi: string;
-  roles: string[];
-  profile: {
-    Icon: LucideIcon;
-    href: string;
-    label: string;
-  }[];
+export interface HeroStat {
+  value: string;
+  label: string;
 }
 
-const hero: HeroData[] = [
-  {
-    deskripsi:
-      "Software Engineer and Informatics Engineering graduate from Budi Luhur University with hands-on experience developing reliable and scalable applications. Currently working as a Human Capital Technology & Information Staff at Bank Syariah Indonesia, contributing to the development and maintenance of internal enterprise applications and automation solutions that support business operations. Proficient in Python, PHP, JavaScript/TypeScript, and Java, with experience building web applications, RESTful APIs, and database-driven systems. Strong analytical and problem-solving skills, adaptable to new technologies, and committed to continuously improving technical expertise while delivering impactful software solutions.",
-    roles: ["Backend Developer", "Software Engineer", "Full Stack Web Developer"],
-    profile: [
-      {
-        Icon: Github,
-        href: "https://github.com/LRMNTRIX03",
-        label: "Github",
-      },
-      {
-        Icon: Linkedin,
-        href: "https://linkedin.com/in/lutfi-rizaldi-mahida-65a566300/",
-        label: "Linkedin",
-      },
-      {
-        Icon: Mail,
-        href: "mailto:rizaldilutfi1@gmail.com",
-        label: "Email",
-      },
-    ],
-  },
-];
+export interface HeroSocial {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}
 
-export default hero;
+export interface HeroData {
+  name: string;
+  firstName: string;
+  role: string;
+  availability: string;
+  summary: string;
+  location: string;
+  email: string;
+  phone: string;
+  socials: HeroSocial[];
+  stats: HeroStat[];
+}
+
+export const hero: HeroData = {
+  name: "Lutfi Rizaldi Mahida",
+  firstName: "Lutfi",
+  role: "Backend & Full-Stack Software Engineer",
+  availability: "Open to backend & full-stack roles",
+  summary:
+    "Backend-focused Software Engineer with enterprise experience at Bank Syariah Indonesia. I build HR systems used by 20,000+ employees, design REST APIs, optimise databases, and automate manual workflows with Python — backed by a 3.96/4.00 GPA in Informatics Engineering.",
+  location: "Tangerang Selatan, Indonesia",
+  email: "rizaldilutfi1@gmail.com",
+  phone: "+62 819 3212 3009",
+  socials: [
+    {
+      label: "GitHub",
+      href: "https://github.com/LRMNTRIX03",
+      icon: Github,
+    },
+    {
+      label: "LinkedIn",
+      href: "https://linkedin.com/in/lutfi-rizaldi-mahida",
+      icon: Linkedin,
+    },
+    {
+      label: "Email",
+      href: "mailto:rizaldilutfi1@gmail.com",
+      icon: Mail,
+    },
+  ],
+  stats: [
+    { value: "20K+", label: "Enterprise users served" },
+    { value: "16K+", label: "HR notifications automated" },
+    { value: "50K+", label: "HR records migrated" },
+    { value: "3.96", label: "GPA out of 4.00" },
+  ],
+};

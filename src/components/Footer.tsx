@@ -1,128 +1,109 @@
-
-import React from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
-import { type FooterProps } from "../data/footer";
+import { footerData } from "../data/footer";
+import { hero } from "../data/hero";
 
-const Footer: React.FC<FooterProps> = ({ footerData }) => {
+const socialIcon: Record<string, typeof Github> = {
+  GitHub: Github,
+  LinkedIn: Linkedin,
+  Email: Mail,
+};
+
+const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const socialIcons = {
-    "GitHub": Github,
-    "LinkedIn": Linkedin,
-    "Email": Mail,
-  };
 
   const scrollToSection = (href: string) => {
     if (!href.startsWith("#")) return;
 
     const element = document.getElementById(href.substring(1));
-
     if (!element) return;
 
-    const offset = 80;
-    const elementPosition =
-      element.getBoundingClientRect().top + window.scrollY - offset;
-
-    window.scrollTo({
-      top: elementPosition,
-      behavior: "smooth",
-    });
+    const top = element.getBoundingClientRect().top + window.scrollY - 88;
+    window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-zinc-800 bg-zinc-950">
-      
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050807]">
+      <div
+        className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-emerald-500/[0.05] blur-[110px]"
+        aria-hidden="true"
+      />
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="mx-auto max-w-7xl">
+      <div className="relative mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-400/30 bg-emerald-400/10 font-display text-sm font-bold text-emerald-300">
+                LR
+              </span>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">
+                  {hero.name}
+                </p>
+                <p className="text-[11px] text-zinc-400">Backend & Full-Stack Engineer</p>
+              </div>
+            </div>
 
-          
-          <div className="mb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+            <p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">
+              {footerData.description}
+            </p>
 
+            <div className="mt-5 flex gap-2">
+              {hero.socials.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  aria-label={label}
+                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-400 transition-colors hover:border-emerald-400/25 hover:text-emerald-300"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
 
-            <div className="lg:col-span-2">
-              <h3 className="mb-4 bg-gradient-to-r from-green-200 via-green-400 to-green-600 bg-clip-text text-2xl font-bold text-transparent">
-                Lutfi Rizaldi Mahida
+          {footerData.sections.map((section) => (
+            <div key={section.title} className="md:col-span-3">
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                {section.title}
               </h3>
+              <ul className="mt-4 space-y-2.5">
+                {section.links.map((link) => {
+                  const Icon = socialIcon[link.label];
 
-              <p className="mb-6 max-w-md leading-relaxed text-zinc-400">
-                {footerData.deskripsi}
-              </p>
-
-              <div className="flex gap-3">
-                {footerData.footerLink
-                  .find((section) => section.title === "Social")
-                  ?.links.map((link) => {
-                    const Icon =
-                      socialIcons[link.label as keyof typeof socialIcons];
-
-                    if (!Icon) return null;
-
-                    return (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={link.label}
-                        className="rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:text-emerald-400"
-                      >
-                        <Icon className="h-5 w-5" />
-                      </a>
-                    );
-                  })}
-              </div>
-            </div>
-
-            
-            {footerData.footerLink.map((section) => (
-              <div key={section.title}>
-                <h4 className="mb-4 font-semibold text-zinc-100">
-                  {section.title}
-                </h4>
-
-                <ul className="space-y-3">
-                  {section.links.map((link) => (
+                  return (
                     <li key={link.label}>
-                      {link.href.startsWith("#") ? (
-                        <button
-                          type="button"
-                          onClick={() => scrollToSection(link.href)}
-                          className="text-sm text-zinc-400 transition-colors duration-300 hover:text-emerald-400"
-                        >
-                          {link.label}
-                        </button>
-                      ) : (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-zinc-400 transition-colors duration-300 hover:text-emerald-400"
-                        >
-                          {link.label}
-                        </a>
-                      )}
+                      <a
+                        href={link.href}
+                        target={link.href.startsWith("#") ? undefined : "_blank"}
+                        rel={link.href.startsWith("#") ? undefined : "noopener noreferrer"}
+                        onClick={(event) => {
+                          if (link.href.startsWith("#")) {
+                            event.preventDefault();
+                            scrollToSection(link.href);
+                          }
+                        }}
+                        className="group inline-flex items-center gap-2 text-[13px] text-zinc-400 transition-colors hover:text-emerald-300"
+                      >
+                        {Icon && <Icon className="h-3.5 w-3.5" />}
+                        {link.label}
+                      </a>
                     </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-
-          <div className="border-t border-zinc-800 pt-8">
-            <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-              <p className="text-sm text-zinc-500">
-                © {currentYear} Lutfi Rizaldi Mahida. All rights reserved.
-              </p>
-
-              <p className="text-sm text-zinc-500">
-                My Portfolio Website
-              </p>
+                  );
+                })}
+              </ul>
             </div>
-          </div>
+          ))}
+        </div>
 
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
+          <p className="text-[11px] text-zinc-400">
+            © {currentYear} Lutfi Rizaldi Mahida. All rights reserved.
+          </p>
+          <p className="text-[11px] text-zinc-400">
+            Designed & built with React, TypeScript, and Tailwind CSS.
+          </p>
         </div>
       </div>
     </footer>
@@ -130,4 +111,3 @@ const Footer: React.FC<FooterProps> = ({ footerData }) => {
 };
 
 export default Footer;
-

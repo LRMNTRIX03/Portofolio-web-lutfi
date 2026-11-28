@@ -1,127 +1,170 @@
-import React from 'react';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
-import { GraduationCap, Calendar, MapPin } from 'lucide-react';
-import { type EducationProps } from '../data/education';
-const Education: React.FC<EducationProps> = ({educations}) => {
-  const { elementRef, isIntersecting } = useIntersectionObserver({ 
-    threshold: 0.2,
-    freezeOnceVisible: true 
-  });
+import {
+  Award,
+  BookOpen,
+  Calendar,
+  GraduationCap,
+  MapPin,
+} from "lucide-react";
+import type { EducationProps } from "../data/education";
+import {
+  certifications,
+  type CertificationData,
+} from "../data/certifications";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
+const categoryTone: Record<CertificationData["category"], string> = {
+  Engineering:
+    "border-emerald-400/20 bg-emerald-400/[0.07] text-emerald-300",
+  Data: "border-cyan-400/20 bg-cyan-400/[0.07] text-cyan-300",
+  Programming: "border-sky-400/20 bg-sky-400/[0.07] text-sky-300",
+  Web: "border-violet-400/20 bg-violet-400/[0.07] text-violet-300",
+  AI: "border-fuchsia-400/20 bg-fuchsia-400/[0.07] text-fuchsia-300",
+  Language: "border-amber-400/20 bg-amber-400/[0.07] text-amber-300",
+};
+
+const Education = ({ educations }: EducationProps) => {
   return (
-    <section 
-      id="education" 
-      ref={elementRef}
-      className="py-32 bg-zinc-950 relative overflow-hidden"
+    <section
+      id="education"
+      className="relative border-t border-white/[0.06] py-24 sm:py-28 lg:py-32"
     >
-      
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-5xl mx-auto">
-        
-          <div 
-            className={`text-center mb-20 transition-all duration-1000 ${
-              isIntersecting 
-                ? 'opacity-100 translate-y-0' 
-                : 'opacity-0 translate-y-10'
-            }`}
-          >
-            <span className="text-emerald-400 font-semibold text-sm uppercase tracking-wider">
-              Education
-            </span>
-            <h2 className="text-4xl lg:text-5xl font-bold text-zinc-100 mt-4 mb-6">
-              Academic Journey
-            </h2>
-            <div className="w-20 h-1 bg-white mx-auto rounded-full" />
-          </div>
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          index="05"
+          eyebrow="Education & credentials"
+          title="A strong academic foundation."
+          description="Formal computer science education, a research-led thesis, and certifications that keep my skills current."
+        />
 
-          
-          <div className="relative">
-            
-            <div className="absolute left-0 lg:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-green-200 via-green-400 to-green-600 transform lg:-translate-x-1/2" />
-
-            
-            <div className="space-y-16">
-              {educations.map((edu, index) => (
+        {educations.map((education) => (
+          <div key={education.institution} className="grid gap-5 lg:grid-cols-5">
+            <Reveal className="h-full lg:col-span-3">
+              <article className="relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.045] to-white/[0.015] p-6 sm:p-8">
                 <div
-                  key={index}
-                  className={`relative transition-all duration-1000 ${
-                    isIntersecting 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-10'
-                  }`}
-                  style={{ transitionDelay: `${index * 200}ms` }}
-                >
-                  <div className={`lg:grid lg:grid-cols-2 gap-8 items-center ${
-                    index % 2 === 0 ? '' : 'lg:grid-flow-dense'
-                  }`}>
-                    
-                    <div className={`absolute left-0 lg:left-1/2 w-4 h-4 bg-emerald-500 rounded-full border-4 border-zinc-950 transform lg:-translate-x-1/2 ${
-                      index % 2 === 0 ? 'lg:translate-x-[-50%]' : 'lg:translate-x-[-50%]'
-                    }`}>
-                      <div className="absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-50" />
+                  className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-emerald-400/[0.08] blur-3xl"
+                  aria-hidden="true"
+                />
+
+                <div className="relative">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="grid h-12 w-12 place-items-center rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.08] text-emerald-300">
+                      <GraduationCap className="h-6 w-6" />
                     </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-400">
+                      <Calendar className="h-3 w-3" />
+                      {education.period}
+                    </span>
+                  </div>
 
-                    
-                    <div className={`ml-12 lg:ml-0 ${index % 2 === 0 ? 'lg:col-start-2' : 'lg:col-start-1 lg:text-right'}`}>
-                      <div className="group p-8 bg-zinc-900/50 border border-zinc-800 rounded-2xl hover:border-emerald-500/50 transition-all duration-300">
-                      
-                        <div className={`inline-flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-xl mb-4 ${
-                          index % 2 === 0 ? '' : 'lg:ml-auto'
-                        }`}>
-                          <GraduationCap className="w-6 h-6 text-emerald-400" />
-                        </div>
+                  <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
+                    {education.degree}
+                  </h3>
+                  <p className="mt-1.5 text-sm font-semibold text-emerald-300">
+                    {education.institution}
+                  </p>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-zinc-400">
+                    <MapPin className="h-3 w-3" />
+                    {education.location}
+                  </p>
 
-                       
-                        <h3 className="text-2xl font-bold text-zinc-100 mb-2">
-                          {edu.degree}
-                        </h3>
-
-                        
-                        <p className="text-xl text-emerald-400 font-semibold mb-4">
-                          {edu.institution}
-                        </p>
-
-                        
-                        <div className={`flex flex-wrap gap-4 mb-4 text-sm text-zinc-400 ${
-                          index % 2 === 0 ? '' : 'lg:justify-end'
-                        }`}>
-                          <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4" />
-                            <span>{edu.period}</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <MapPin className="w-4 h-4" />
-                            <span>{edu.location}</span>
-                          </div>
-                        </div>
-
-                        
-                        <p className="text-zinc-400 leading-relaxed mb-4 text-justify">
-                          {edu.description}
-                        </p>
-
-                      
-                        <div className="space-y-2">
-                          {edu.achievements.map((achievement, i) => (
-                            <div 
-                              key={i} 
-                              className={`flex items-center gap-2 text-sm text-zinc-500 ${
-                                index % 2 === 0 ? '' : 'lg:justify-end'
-                              }`}
-                            >
-                              <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
-                              <span>{achievement}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                  <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-black/20 p-4 sm:flex-row sm:items-center">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-display text-4xl font-semibold text-white">
+                        {education.gpa}
+                      </span>
+                      <span className="text-xs text-zinc-400">/ 4.00 GPA</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 sm:ml-auto">
+                      {education.achievements.map((achievement) => (
+                        <span
+                          key={achievement}
+                          className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-zinc-400"
+                        >
+                          {achievement}
+                        </span>
+                      ))}
                     </div>
                   </div>
+
+                  <p className="mt-5 text-sm leading-6 text-zinc-400">
+                    {education.description}
+                  </p>
                 </div>
-              ))}
+              </article>
+            </Reveal>
+
+            <Reveal className="h-full lg:col-span-2" delay={80}>
+              <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-[#080d0b] p-6 sm:p-8">
+                <div className="flex items-center gap-2 text-emerald-300">
+                  <BookOpen className="h-4 w-4" />
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+                    Final-year thesis
+                  </p>
+                </div>
+
+                <h3 className="mt-4 font-display text-base font-semibold leading-relaxed text-white sm:text-lg">
+                  {education.thesis.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  {education.thesis.description}
+                </p>
+
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
+                  {education.thesis.keywords.map((keyword) => (
+                    <span
+                      key={keyword}
+                      className="rounded-lg border border-emerald-400/15 bg-emerald-400/[0.05] px-2.5 py-1 text-[10px] font-medium text-emerald-300/90"
+                    >
+                      {keyword}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
+          </div>
+        ))}
+
+        <div id="certifications" className="mt-16 scroll-mt-28">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300/80">
+                Certifications
+              </p>
+              <h3 className="mt-1.5 font-display text-xl font-semibold text-white">
+                Continuous learning, verified.
+              </h3>
             </div>
+            <span className="text-xs text-zinc-400">
+              {certifications.length} credentials
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {certifications.map((certification, index) => (
+              <Reveal key={certification.title} className="h-full" delay={(index % 4) * 50}>
+                <div className="h-full rounded-2xl border border-white/10 bg-[#080d0b] p-4 transition-colors duration-300 hover:border-white/[0.16]">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="grid h-8 w-8 place-items-center rounded-lg bg-white/[0.04] text-zinc-400">
+                      <Award className="h-4 w-4" />
+                    </div>
+                    <span
+                      className={`rounded-md border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${categoryTone[certification.category]}`}
+                    >
+                      {certification.category}
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-[13px] font-semibold leading-5 text-zinc-200">
+                    {certification.title}
+                  </p>
+                  <p className="mt-1 text-[11px] text-zinc-400">
+                    {certification.issuer}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>

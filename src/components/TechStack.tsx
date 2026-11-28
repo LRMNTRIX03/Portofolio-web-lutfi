@@ -1,117 +1,82 @@
-import React from 'react';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
+import type { TechProps } from "../data/Tech";
+import { additionalSkills } from "../data/Tech";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
-import type { TechProps } from '../data/Tech';
-
-const TechStack: React.FC<TechProps> = ({tech}) => {
-
-
-  const { elementRef, isIntersecting } = useIntersectionObserver({
-    threshold: 0.2,
-    freezeOnceVisible: true
-  });
-
-  
-
-  const getColorClasses = (color: string) => {
-    const colors: Record<string, { badge: string; hover: string }> = {
-      emerald: {
-        badge: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
-        hover: 'group-hover:text-emerald-400'
-      },
-      cyan: {
-        badge: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400',
-        hover: 'group-hover:text-cyan-400'
-      },
-      purple: {
-        badge: 'bg-purple-500/10 border-purple-500/30 text-purple-400',
-        hover: 'group-hover:text-purple-400'
-      },
-      blue : {
-        badge: 'bg-blue-500/10 border-blue-500/30 text-blue-400',
-        hover: 'group-hover:text-blue-400'
-      }
-    };
-    return colors[color];
-  };
-
+const TechStack = ({ tech }: TechProps) => {
   return (
     <section
-      id="tech"
-      ref={elementRef}
-      className="py-32 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950"
+      id="skills"
+      className="relative border-t border-white/[0.06] bg-white/[0.012] py-24 sm:py-28 lg:py-32"
     >
-      <div className="container mx-auto px-6">
-        <div className="max-w-7xl mx-auto">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          index="04"
+          eyebrow="Technical skills"
+          title="A practical, production-ready toolkit."
+          description="The technologies I reach for most often — chosen for reliability, maintainability, and fit with the problem at hand."
+        />
 
-          <div className={`text-center mb-20 transition-all duration-1000 ${
-            isIntersecting ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-            <span className="text-emerald-400 font-semibold text-sm uppercase tracking-wider">
-              Tech Stack
-            </span>
-
-            <h2 className="text-4xl lg:text-5xl font-bold text-zinc-100 mt-4 mb-6">
-              Technologies I Work With
-            </h2>
-
-            <div className="w-20 h-1 bg-white mx-auto rounded-full" />
-          </div>
-
-       
-          <div className="grid lg:grid-cols-3 gap-8">
-            {tech.map((category, categoryIndex) => {
-              const color = getColorClasses(category.color);
-
-              return (
-                <div
-                  key={categoryIndex}
-                  className={`transition-all duration-1000 ${
-                    isIntersecting ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                  }`}
-                  style={{ transitionDelay: `${categoryIndex * 150}ms` }}
-                >
-                  <div className="p-8 bg-zinc-900/50 border border-zinc-800 rounded-2xl hover:border-zinc-700 transition">
-
-                   
-                    <div className={`inline-flex px-4 py-2 border rounded-full mb-8 ${color.badge}`}>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {tech.map((category, index) => (
+            <Reveal key={category.category} className="h-full" delay={(index % 3) * 70}>
+              <div className="h-full rounded-3xl border border-white/10 bg-[#080d0b] p-5 transition-colors duration-300 hover:border-white/[0.16] sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                      Stack {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-lg font-semibold text-white">
                       {category.category}
-                    </div>
-
-                 
-                    <div className="grid grid-cols-3 gap-6">
-                      {category.technologies.map((tech, techIndex) => {
-                        const Icon = tech.icon;
-
-                        return (
-                          <div
-                            key={techIndex}
-                            className="group flex flex-col items-center gap-3 p-4 rounded-xl bg-zinc-800/50 hover:bg-zinc-800 transition"
-                          >
-                            <Icon className={`text-4xl text-zinc-400 transition ${color.hover}`} />
-                            <span className="text-sm text-zinc-400 group-hover:text-zinc-200 transition">
-                              {tech.name}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
+                    </h3>
                   </div>
+                  <span className="font-display text-xs font-medium text-zinc-400" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
 
-          
-          <div className={`mt-16 text-center transition-all duration-1000 delay-700 ${
-            isIntersecting ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-            <p className="text-zinc-400 text-lg">
-             Passionate about continuous learning, I constantly explore new technologies to build modern, scalable, and high-quality software.
-            </p>
-          </div>
+                <p className="mt-2 text-xs leading-5 text-zinc-400">
+                  {category.description}
+                </p>
 
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {category.technologies.map(({ name, icon: Icon }) => (
+                    <div
+                      key={name}
+                      className="group flex flex-col items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-2 py-3 transition-colors duration-300 hover:border-emerald-400/20 hover:bg-white/[0.04]"
+                    >
+                      <Icon
+                        className="h-5 w-5 text-zinc-400 transition-colors duration-300 group-hover:text-emerald-300"
+                        aria-hidden="true"
+                        focusable="false"
+                      />
+                      <span className="text-center text-[10px] leading-3 text-zinc-400 transition-colors duration-300 group-hover:text-zinc-300">
+                        {name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="marquee-paused mask-fade-x relative mt-12 overflow-hidden border-y border-white/[0.06] py-4">
+          <div className="flex w-max animate-marquee gap-2" aria-hidden="true">
+            {[...additionalSkills, ...additionalSkills].map((skill, index) => (
+              <span
+                key={`${skill}-${index}`}
+                className="whitespace-nowrap rounded-full border border-white/[0.07] bg-white/[0.025] px-4 py-1.5 text-[11px] font-medium text-zinc-400"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+          <ul className="sr-only">
+            {additionalSkills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

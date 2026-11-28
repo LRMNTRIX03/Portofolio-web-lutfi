@@ -1,29 +1,22 @@
-import React from 'react';
-import { useScrollPosition } from '../hooks/useScrollPosition';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp } from "lucide-react";
+import { useScrollPosition } from "../hooks/useScrollPosition";
 
-const BackToTop: React.FC = () => {
+const BackToTop = () => {
   const { scrollPosition } = useScrollPosition();
-  const isVisible = scrollPosition > 500;
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  const isVisible = scrollPosition > 600;
 
   return (
     <button
-      onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 z-50 p-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl shadow-emerald-500/20 transition-all duration-500 group ${
-        isVisible 
-          ? 'translate-y-0 opacity-100' 
-          : 'translate-y-20 opacity-0 pointer-events-none'
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className={`fixed bottom-6 right-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400 text-emerald-950 shadow-xl shadow-emerald-950/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-300 sm:bottom-8 sm:right-8 ${
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-4 opacity-0"
       }`}
       aria-label="Back to top"
     >
-      <ArrowUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform duration-300" />
+      <ArrowUp className="h-5 w-5" />
     </button>
   );
 };

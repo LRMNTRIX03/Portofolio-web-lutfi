@@ -6,13 +6,13 @@ interface UseIntersectionObserverProps {
   freezeOnceVisible?: boolean;
 }
 
-export const useIntersectionObserver = ({
+export const useIntersectionObserver = <T extends HTMLElement = HTMLDivElement>({
   threshold = 0.1,
-  rootMargin = '0px 0px -15% 0px',
+  rootMargin = '0px 0px -12% 0px',
   freezeOnceVisible = true,
 }: UseIntersectionObserverProps = {}) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
-  const elementRef = useRef<HTMLDivElement>(null);
+  const elementRef = useRef<T>(null);
 
   useEffect(() => {
     const el = elementRef.current;

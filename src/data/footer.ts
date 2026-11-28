@@ -1,44 +1,41 @@
-export interface FooterData {
-  deskripsi: string;
-  footerLink: {
-    title: string;
-    links: {
-      label: string;
-      href: string;
-    }[];
-  }[];
+export interface FooterLink {
+  label: string;
+  href: string;
 }
 
-export interface FooterProps {
-  footerData: FooterData;
+export interface FooterSection {
+  title: string;
+  links: FooterLink[];
+}
+
+export interface FooterData {
+  description: string;
+  sections: FooterSection[];
 }
 
 export const footerData: FooterData = {
-  deskripsi:
-    "Passionate Full Stack Developer crafting innovative digital solutions and meaningful experiences through technology.",
-
-  footerLink: [
+  description:
+    "Backend-focused software engineer building reliable enterprise systems, clean APIs, and automation that makes work easier.",
+  sections: [
     {
-      title: "Quick Links",
+      title: "Explore",
       links: [
         { label: "About", href: "#about" },
+        { label: "Experience", href: "#experience" },
         { label: "Projects", href: "#projects" },
+        { label: "Skills", href: "#skills" },
         { label: "Education", href: "#education" },
-        { label: "Experience", href: "#experience" }
       ],
     },
     {
-      title: "Social",
+      title: "Connect",
       links: [
         { label: "GitHub", href: "https://github.com/LRMNTRIX03" },
         {
           label: "LinkedIn",
-          href: "https://linkedin.com/in/lutfi-rizaldi-mahida-65a566300/",
+          href: "https://linkedin.com/in/lutfi-rizaldi-mahida",
         },
-        {
-          label: "Email",
-          href: "mailto:rizaldilutfi1@gmail.com",
-        },
+        { label: "Email", href: "mailto:rizaldilutfi1@gmail.com" },
       ],
     },
   ],

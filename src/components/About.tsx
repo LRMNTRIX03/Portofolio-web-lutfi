@@ -1,94 +1,91 @@
-import React from "react";
-import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
-import { type AboutData } from "../data/about";
+import { Building2 } from "lucide-react";
+import type { AboutData } from "../data/about";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
 interface AboutProps {
   about: AboutData;
 }
 
-const About: React.FC<AboutProps> = ({ about }) => {
-  const { elementRef, isIntersecting } = useIntersectionObserver({
-    threshold: 0.2,
-    freezeOnceVisible: true,
-  });
-
+const About = ({ about }: AboutProps) => {
   return (
-    <section
-      id="about"
-      ref={elementRef}
-      className="py-32 bg-zinc-950 relative overflow-hidden"
-    >
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+    <section id="about" className="relative border-t border-white/[0.06] py-24 sm:py-28 lg:py-32">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading index="01" eyebrow={about.badge} title={about.title} />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div
-            className={`text-center mb-20 transition-all duration-1000 ${
-              isIntersecting
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-10"
-            }`}
-          >
-            <span className="text-emerald-400 font-semibold text-sm uppercase tracking-wider">
-              {about.badge}
-            </span>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <div className="space-y-5 text-[15px] leading-7 text-zinc-400">
+                {about.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
+              </div>
+            </Reveal>
 
-            <h2 className="text-4xl lg:text-5xl font-bold text-zinc-100 mt-4 mb-6">
-              {about.title}
-            </h2>
-
-            <div className="w-20 h-1 bg-white mx-auto rounded-full" />
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div
-              className={`space-y-6 transition-all duration-1000 delay-200 ${
-                isIntersecting
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 -translate-x-10"
-              }`}
-            >
-              {about.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="text-lg text-zinc-400 leading-relaxed text-justify"
-                >
-                  {paragraph}
-                </p>
+            <div className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2">
+              {about.highlights.map(({ icon: Icon, title, description }, index) => (
+                <Reveal key={title} delay={index * 70}>
+                  <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300 hover:border-emerald-400/25 hover:bg-white/[0.035]">
+                    <div className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-400/15 bg-emerald-400/[0.07] text-emerald-300 transition-colors group-hover:bg-emerald-400/[0.12]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-display text-[15px] font-semibold text-white">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
+          </div>
 
-            <div
-              className={`grid grid-cols-2 gap-6 transition-all duration-1000 delay-400 ${
-                isIntersecting
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 translate-x-10"
-              }`}
-            >
-              {about.highlights.map((item, index) => {
-                const Icon = item.icon;
+          <div className="lg:col-span-5">
+            <Reveal delay={120}>
+              <aside className="sticky top-28 rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.045] to-white/[0.015] p-6 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                    At a glance
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Available
+                  </span>
+                </div>
 
-                return (
-                  <div
-                    key={index}
-                    className="group p-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-2"
-                    style={{ animationDelay: `${index * 100}ms` }}
-                  >
-                    <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-500/20 transition-colors">
-                      <Icon className="w-6 h-6 text-emerald-400" />
+                <div className="mt-6 space-y-5">
+                  {about.facts.map(({ icon: Icon, label, value }) => (
+                    <div key={label} className="flex items-start gap-3.5">
+                      <div
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.04] text-zinc-400"
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-[18px] w-[18px]" />
+                      </div>
+                      <dl>
+                        <dt className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                          {label}
+                        </dt>
+                        <dd className="mt-0.5 text-sm leading-6 text-zinc-200">{value}</dd>
+                      </dl>
                     </div>
+                  ))}
+                </div>
 
-                    <h3 className="text-zinc-100 font-semibold text-lg mb-2">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-zinc-400 text-sm leading-relaxed">
-                      {item.description}
+                <div className="mt-7 rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.05] p-4">
+                  <div className="flex items-center gap-2 text-emerald-300">
+                    <Building2 className="h-4 w-4" />
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+                      Currently
                     </p>
                   </div>
-                );
-              })}
-            </div>
+                  <p className="mt-2 text-sm leading-6 text-zinc-300">
+                    Building enterprise HR systems at{" "}
+                    <span className="font-medium text-white">Bank Syariah Indonesia</span>.
+                  </p>
+                </div>
+              </aside>
+            </Reveal>
           </div>
         </div>
       </div>
