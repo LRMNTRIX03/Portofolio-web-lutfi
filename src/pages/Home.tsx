@@ -1,43 +1,30 @@
-import FloatingNavbar from "../components/FloatingNavbar";
-import BackToTop from "../components/BackToTop";
-import Hero from "../components/Hero";
-import About from "../components/About";
-import Experience from "../components/Experience";
-import Projects from "../components/Projects";
-import TechStack from "../components/TechStack";
-import Education from "../components/Education";
-import Leadership from "../components/Leadership";
-import Contact from "../components/Contact";
 import Footer from "../components/Footer";
-import { hero } from "../data/hero";
-import { aboutData } from "../data/about";
-import { experiences } from "../data/experiences";
-import { projects } from "../data/project";
-import { techCategories } from "../data/Tech";
-import { educations } from "../data/education";
+import Header from "../components/Header";
+import About from "../sections/About";
+import Contact from "../sections/Contact";
+import Education from "../sections/Education";
+import Experience from "../sections/Experience";
+import Hero from "../sections/Hero";
+import Projects from "../sections/Projects";
+import Skills from "../sections/Skills";
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only z-[60] rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-emerald-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
 
-      <FloatingNavbar />
-      <BackToTop />
+      <Header />
 
-      <main id="main" className="bg-[#060a09] text-zinc-100">
-        <Hero hero={hero} />
-        <About about={aboutData} />
-        <Experience experiences={experiences} />
-        <Projects projects={projects} />
-        <TechStack tech={techCategories} />
-        <Education educations={educations} />
-        <Leadership />
-        <Contact hero={hero} />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
       </main>
 
       <Footer />

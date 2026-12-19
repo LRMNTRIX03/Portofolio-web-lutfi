@@ -1,0 +1,51 @@
+/* -------------------------------------------------------------------------- */
+/*  Design tokens — warm paper, ink, one vermilion accent                     */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Surfaces */
+  --paper: #f2ede3;
+  --paper-raised: #f8f5ee;
+  --paper-deep: #e9e2d5;
+
+  /* Ink */
+  --ink: #17150f;
+  --ink-2: #3d382e;
+  --ink-3: #665f52;
+  --ink-bg: #17150f;
+
+  /* Accent */
+  --accent: #ad3714;
+  --accent-strong: #8c2b0e;
+  --accent-bright: #cf4a1f;
+  --accent-soft: #ecd3c6;
+
+  /* Text on ink */
+  --on-ink: #f4efe5;
+  --on-ink-2: rgba(244, 239, 229, 0.76);
+  --on-ink-3: rgba(244, 239, 229, 0.58);
+  --on-ink-accent: #ff8a5e;
+
+  /* Hairlines */
+  --rule: rgba(23, 21, 15, 0.16);
+  --rule-strong: rgba(23, 21, 15, 0.42);
+  --rule-ink: rgba(244, 239, 229, 0.2);
+
+  /* Typography */
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype",
+    Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas,
+    monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.55rem + 3vw, 3.5rem);
+  --header-h: 4.25rem;
+  --section-pad: clamp(4.25rem, 2.5rem + 5.5vw, 8rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 280ms;
+}
